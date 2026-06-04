@@ -1,0 +1,19 @@
+---
+title: "The Regex That Knew Too Much"
+description: "It started as a quick email check. It ended as a small, angry god."
+tags: ['Frontend', 'JS', 'Jokes']
+---
+
+It was supposed to validate an email address. One line. Five minutes, tops.
+
+{/* more */}
+
+- By lunch it had **four** capture groups and a lookahead.
+- By Friday it spanned **eleven** lines and nobody could explain the middle seven.
+- A junior dev asked what it did. The senior dev went very quiet and said, "It works. Do not touch it."
+
+```js
+const email = /^(?=.{1,256})[^\s@]+@[^\s@]+\.[^\s@]+$/
+```
+
+We now have two problems. The email still gets through. The regex has opinions.

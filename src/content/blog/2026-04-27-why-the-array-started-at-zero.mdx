@@ -1,0 +1,15 @@
+---
+title: "Why the Array Started at Zero"
+description: "An origin story for the off-by-one error that haunts us all."
+tags: ['Frontend', 'JS', 'Jokes']
+---
+
+Someone asked why arrays start at zero. The honest answer is: to make sure you suffer at least once.
+
+{/* more */}
+
+- You want the **first** item, so you reach for `arr[1]`. Wrong.
+- You want the **last** item, so you reach for `arr[arr.length]`. `undefined`. Also wrong.
+- You finally write `arr[arr.length - 1]` and feel like a genius for remembering the `- 1`.
+
+There are only two hard problems in computer science: cache invalidation, naming things, and off-by-one errors.

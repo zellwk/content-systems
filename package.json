@@ -1,0 +1,28 @@
+{
+  "name": "practical-astro-content-systems",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/node": "^9.5.5",
+    "@splendidlabz/astro": "^7.2.1",
+    "@splendidlabz/styles": "^4.11.0",
+    "@splendidlabz/utils": "^1.11.6",
+    "@tailwindcss/vite": "^4.3.0",
+    "astro": "^5.18.1",
+    "tailwindcss": "^4.3.0"
+  },
+  "devDependencies": {
+    "@splendidlabz/eslint-config": "^2.1.5",
+    "@splendidlabz/prettier-config": "^1.2.0"
+  }
+}

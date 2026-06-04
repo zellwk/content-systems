@@ -1,0 +1,17 @@
+---
+import site from '@/content/data/data.js'
+import Base from '@/layouts/Base.astro'
+import { Partial } from '@splendidlabz/astro'
+---
+
+<Base>
+  <div class="content prose max-w-narrow mx-auto vertical gap-6">
+    <p class="meta">Maintained by {site.author}</p>
+
+    {/* An astro partial */}
+    <Partial path="about/intro" />
+
+    {/* A nested mdx partial */}
+    <Partial path="about/note" />
+  </div>
+</Base>

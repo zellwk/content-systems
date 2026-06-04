@@ -1,0 +1,44 @@
+---
+import Base from '@/layouts/Base.astro'
+import { Markdown, Pagination } from '@splendidlabz/astro'
+import { generateTagPages, processFiles } from '@splendidlabz/astro/content'
+import { getCollection } from 'astro:content'
+
+export const prerender = true
+
+export async function getStaticPaths({ paginate }) {
+  const blog = await getCollection('blog')
+  const posts = await processFiles(blog)
+  return generateTagPages(posts, paginate, { pageSize: 5 })
+}
+
+const { tag } = Astro.params
+const { page, tagName } = Astro.props
+---
+
+<Base>
+  <div class="vertical divider-between-x max-w-narrow mx-auto">
+    <h1 class="pb-4">Tagged under {tagName ?? tag}</h1>
+
+    {
+      page.data.map(post => (
+        <article class="py-4 vertical gap-2">
+          <a class="h2" href={`/blog/${post.data.slug}/`}>
+            {post.data.title}
+          </a>
+          <div class="content prose">
+            <Markdown>{post.data.excerpt}</Markdown>
+          </div>
+        </article>
+      ))
+    }
+
+    {
+      page.lastPage > 1 && (
+        <div class="pt-4 vertical items-center">
+          <Pagination base={`tags/${tag}`} {page} type="full" />
+        </div>
+      )
+    }
+  </div>
+</Base>

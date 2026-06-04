@@ -1,0 +1,35 @@
+---
+import Base from '@/layouts/Base.astro'
+import { If } from '@splendidlabz/astro'
+
+// Server-rendered on demand. Output stays `static` in the config — this one
+// page opts into SSR so it can read the requested URL at runtime and show
+// different 404 content per section.
+export const prerender = false
+
+const { pathname } = Astro.url
+const isBlog = pathname.startsWith('/blog')
+
+Astro.response.status = 404
+---
+
+<Base>
+  <div class="content prose max-w-narrow mx-auto vertical gap-4">
+    <If condition={isBlog}>
+      <h1>No such post 😢</h1>
+      <p>
+        That article doesn't exist. Browse everything on the <a href="/blog/"
+          >blog</a
+        >.
+      </p>
+    </If>
+
+    <If condition={!isBlog}>
+      <h1>Page Not Found 😢</h1>
+      <p>
+        The page <code>{pathname}</code> doesn't exist. <a href="/"
+          >Head home →</a>
+      </p>
+    </If>
+  </div>
+</Base>

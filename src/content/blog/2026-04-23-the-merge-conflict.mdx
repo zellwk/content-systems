@@ -1,0 +1,23 @@
+---
+title: "The Merge Conflict"
+description: "Two developers, one file, and a wall of angle brackets nobody wanted."
+tags: ['Frontend', 'Jokes']
+---
+
+Two developers edited the same line. Git, ever the diplomat, refused to choose a side.
+
+{/* more */}
+
+```
+<<<<<<< HEAD
+const greeting = "Hello"
+=======
+const greeting = "Hi"
+>>>>>>> feature/friendlier-tone
+```
+
+- **Dev A:** "Mine is correct."
+- **Dev B:** "Mine is also correct."
+- **Git:** "Then you resolve it. I'm just the messenger holding the angle brackets."
+
+They settled on `"Hey"`. Neither was happy. The commit message simply read: _"fix conflict (it's fine)."_

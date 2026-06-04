@@ -1,0 +1,37 @@
+---
+import Base from '@/layouts/Base.astro'
+import { Markdown, Pagination } from '@splendidlabz/astro'
+import { processFiles } from '@splendidlabz/astro/content'
+import { getCollection } from 'astro:content'
+
+export const prerender = true
+
+export async function getStaticPaths({ paginate }) {
+  const files = await getCollection('blog')
+  const posts = await processFiles(files)
+  return paginate(posts, { pageSize: 5 })
+}
+
+const { page } = Astro.props
+---
+
+<Base>
+  <div class="vertical divider-between-x max-w-narrow mx-auto">
+    {
+      page.data.map(post => (
+        <article class="py-4 vertical gap-2">
+          <a class="h2" href={`/blog/${post.data.slug}/`}>
+            {post.data.title}
+          </a>
+          <div class="content prose">
+            <Markdown>{post.data.excerpt}</Markdown>
+          </div>
+        </article>
+      ))
+    }
+
+    <div class="pt-4 vertical items-center">
+      <Pagination base="blog" {page} type="full" />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,23 @@
+---
+import { If } from '@splendidlabz/astro'
+const { base = 'blog', prev, next } = Astro.props
+---
+
+<nav class="prev-next-nav horizontal justify-between gap-4 py-4">
+  <If condition={prev}>
+    <a href={`/${base}/${prev?.data.slug}`} class="vertical gap-1">
+      <span class="meta">Prev:</span>
+      <span>{prev?.data.title}</span>
+    </a>
+  </If>
+
+  <If condition={next}>
+    <a
+      href={`/${base}/${next?.data.slug}`}
+      class="vertical gap-1 text-right ml-auto"
+    >
+      <span class="meta">Next:</span>
+      <span>{next?.data.title}</span>
+    </a>
+  </If>
+</nav>

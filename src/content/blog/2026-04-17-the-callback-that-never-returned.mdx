@@ -1,0 +1,23 @@
+---
+title: "The Callback That Never Returned"
+description: "A ghost story for frontend developers, told around a glowing monitor."
+tags: ['Frontend', 'JS', 'Jokes']
+---
+
+They say if you listen closely to an old codebase, you can still hear it: a callback, deep in the stack, waiting to be called.
+
+{/* more */}
+
+It was passed in years ago. The function that promised to call it is long gone — refactored, deleted, forgotten.
+
+But the callback waits.
+
+- It does not error.
+- It does not resolve.
+- It simply _pends_, forever, in the event loop's quiet dark.
+
+Some nights, the garbage collector comes close. It reaches out. And then it sees the closure still holding a reference, and it backs away.
+
+`async` developers know: the scariest thing isn't a function that throws.
+
+It's one that never finishes.

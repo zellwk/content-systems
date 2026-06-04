@@ -1,0 +1,57 @@
+---
+import PrevNextNav from '@/components/PrevNextNav.astro'
+import Base from '@/layouts/Base.astro'
+import { If } from '@splendidlabz/astro'
+import { processFiles } from '@splendidlabz/astro/content'
+import { toKebab } from '@splendidlabz/utils'
+import { getCollection, render } from 'astro:content'
+
+export async function getStaticPaths() {
+  const files = await getCollection('blog')
+  const posts = await processFiles(files)
+
+  return posts.map((post, index) => {
+    // Posts are sorted newest-first, so the previous post sits at
+    // index + 1 and the next post at index - 1.
+    const prev = posts[index + 1]
+    const next = posts[index - 1]
+
+    return {
+      params: { slug: post.data.slug },
+      props: { posts: { current: post, prev, next } },
+    }
+  })
+}
+
+const { posts } = Astro.props
+const { current: post, prev, next } = posts
+const { Content } = await render(post)
+---
+
+<Base>
+  <article class="content prose max-w-narrow mx-auto vertical gap-4">
+    <header class="vertical gap-2">
+      <h1>{post.data.title}</h1>
+      <If condition={post.data.updateDate}>
+        <div class="meta">Updated: {post.data.updateDate}</div>
+      </If>
+      <If condition={post.data.tags?.length}>
+        <nav>
+          {
+            post.data.tags.map((tag, index) => (
+              <>
+                {index > 0 && <span>, </span>}
+                <a href={`/tags/${toKebab(tag)}/`}>#{tag}</a>
+              </>
+            ))
+          }
+        </nav>
+      </If>
+    </header>
+    <Content />
+  </article>
+
+  <div class="max-w-narrow mx-auto">
+    <PrevNextNav dir="blog" {prev} {next} />
+  </div>
+</Base>
