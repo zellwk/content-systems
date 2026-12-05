@@ -10,6 +10,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   // Output stays static by default.
   output: 'static',
+  // This let the Markdown component work. Needed since Astro 7.0
+  compressHTML: true,
   adapter: node({ mode: 'standalone' }),
   integrations: [mdx()],
   vite: {

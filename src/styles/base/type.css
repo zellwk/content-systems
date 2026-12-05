@@ -25,3 +25,11 @@
   @apply text-11;
   font-weight: 650;
 }
+
+@utility eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-blue-600);
+}

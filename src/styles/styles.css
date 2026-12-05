@@ -10,5 +10,16 @@
 @import 'tailwindcss/utilities.css' layer(utilities);
 @import '@splendidlabz/styles';
 
+/*
+ * Splendid Astro components use Tailwind and Splendid styles. This lets
+ * Tailwind find those components so the styles turn out right.
+ *
+ * See https://zellwk.com/courses/unorthodox-tailwind for how I use Tailwind
+ * together with CSS.
+ * See https://splendidlabz.com/docs/styles for how to install Splendid styles.
+ */
+@source '../../node_modules/@splendidlabz/astro';
+
 /* Local styles and utilities */
 @import './base/index.css';
+@import './components/index.css';
